@@ -1,0 +1,96 @@
+#include <iostream>
+using namespace std;
+
+// Базовий клас Pair
+class Pair {
+protected:
+    double first;
+    double second;
+
+public:
+    Pair(double f = 0, double s = 0) : first(f), second(s) {}
+
+    void setFirst(double f) { first = f; }
+    void setSecond(double s) { second = s; }
+
+    double getFirst() const { return first; }
+    double getSecond() const { return second; }
+
+    bool operator>(const Pair& other) const {
+        return (first > other.first) || (first == other.first && second > other.second);
+    }
+    bool operator<(const Pair& other) const { return other > *this; }
+    bool operator>=(const Pair& other) const { return !(*this < other); }
+    bool operator<=(const Pair& other) const { return !(*this > other); }
+    bool operator==(const Pair& other) const { return first == other.first && second == other.second; }
+    bool operator!=(const Pair& other) const { return !(*this == other); }
+
+    void print() const { cout << "(" << first << ", " << second << ")"; }
+};
+
+// Клас-нащадок Fraction
+class Fraction : public Pair {
+private:
+    int integerPart;
+    double fractionalPart;
+
+public:
+    Fraction(int i = 0, double f = 0.0) : integerPart(i), fractionalPart(f) {
+        first = i;
+        second = f;
+    }
+
+    void setInteger(int i) { integerPart = i; first = i; }
+    void setFractional(double f) { fractionalPart = f; second = f; }
+
+    int getInteger() const { return integerPart; }
+    double getFractional() const { return fractionalPart; }
+
+    bool operator>(const Fraction& other) const {
+        return (integerPart > other.integerPart) ||
+            (integerPart == other.integerPart && fractionalPart > other.fractionalPart);
+    }
+    bool operator<(const Fraction& other) const { return other > *this; }
+    bool operator>=(const Fraction& other) const { return !(*this < other); }
+    bool operator<=(const Fraction& other) const { return !(*this > other); }
+    bool operator==(const Fraction& other) const { return integerPart == other.integerPart && fractionalPart == other.fractionalPart; }
+    bool operator!=(const Fraction& other) const { return !(*this == other); }
+
+    void print() const { cout << integerPart << " + " << fractionalPart; }
+};
+
+int main() {
+    setlocale(LC_ALL, "ukr");
+    // Ввід даних для Pair
+    double a1, a2, b1, b2;
+    cout << "Введiть числа для першої пари (first second): ";
+    cin >> a1 >> a2;
+    cout << "Введiть числа для другої пари (first second): ";
+    cin >> b1 >> b2;
+
+    Pair p1(a1, a2), p2(b1, b2);
+
+    cout << "Пари: ";
+    p1.print(); cout << " і "; p2.print(); cout << endl;
+    cout << "p1 > p2? " << (p1 > p2) << endl;
+    cout << "p1 < p2? " << (p1 < p2) << endl;
+    cout << "p1 == p2? " << (p1 == p2) << endl;
+
+    // Ввід даних для Fraction
+    int i1, i2;
+    double f1, f2;
+    cout << "\nВведiть цiлу та дробову частину першої дробі (integer fractional): ";
+    cin >> i1 >> f1;
+    cout << "Введiть цiлу та дробову частину другої дробі (integer fractional): ";
+    cin >> i2 >> f2;
+
+    Fraction frac1(i1, f1), frac2(i2, f2);
+
+    cout << "Дроби: ";
+    frac1.print(); cout << " і "; frac2.print(); cout << endl;
+    cout << "frac1 > frac2? " << (frac1 > frac2) << endl;
+    cout << "frac1 < frac2? " << (frac1 < frac2) << endl;
+    cout << "frac1 == frac2? " << (frac1 == frac2) << endl;
+
+    return 0;
+}
